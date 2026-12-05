@@ -1,12 +1,38 @@
 #!/usr/bin/env bash
-# Create one directory per eval run under $1 (default ./runs): its own copy of leads.csv and a
-# treg wrapper that logs argv to logs/<run>.argv.log and tags calls with X-Test-Run: <run>.
+# One directory per eval run under OUT: a FRESH treg team topped up to $50, its own CLI config
+# (HOME) under a fresh user, a copy of leads.csv, and a treg wrapper that logs argv to logs/<run>.argv.log and tags
+# every call with X-Test-Run: <run> (the mock keys its inbox state on that header, so every run
+# also starts with no inboxes).
+#   agent_eval/make_runs.sh OUT p1 p2 ...   (prompt ids; RUNS=5 runs each)
 set -euo pipefail
-HERE="$(cd "$(dirname "$0")" && pwd)"; OUT="${1:-$HERE/runs}"
+HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(dirname "$HERE")"; OUT="$1"; shift
+RUNS="${RUNS:-5}"; B=http://localhost:18790
+H='X-Treg-Key-Protocol: 1'; J='content-type: application/json'
+# A fresh user per run too: one user may own at most 10 teams. The dev server shows sign-in codes.
+new_user_token() {
+  local email="owner-$RANDOM$RANDOM@example.com" code
+  code=$(curl -sf -XPOST "$B/auth/email/start" -H "$J" -H "$H" -d "{\"email\":\"$email\"}" \
+         | python3 -c 'import sys,json;print(json.load(sys.stdin)["dev_code"])')
+  curl -sf -XPOST "$B/auth/email/verify" -H "$J" -H "$H" -d "{\"email\":\"$email\",\"code\":\"$code\"}" \
+    | python3 -c 'import sys,json;print(json.load(sys.stdin)["token"])'
+}
 mkdir -p "$OUT/logs"
-for p in 1 2 3 4; do for r in 1 2 3; do id=p${p}r${r}
-  mkdir -p "$OUT/$id/bin"; cp "$HERE/leads.csv" "$OUT/$id/"
-  sed "s#__RUN_ID__#$id#;s#__RUN_LOG__#$OUT/logs/$id.argv.log#" "$HERE/treg-wrapper.sh" > "$OUT/$id/bin/treg"
+for p in "$@"; do for r in $(seq 1 "$RUNS"); do id=${p}r${r}
+  mkdir -p "$OUT/$id/bin" "$OUT/$id/home/.treg"; cp "$HERE/leads.csv" "$OUT/$id/"
+  ID_TOKEN=$(new_user_token)
+  resp=$(curl -sf -XPOST "$B/orgs" -H "X-Treg-Token: $ID_TOKEN" -H 'content-type: application/json' \
+         -d "{\"name\":\"Acme $RANDOM$RANDOM\"}")
+  python3 - "$resp" "$OUT/$id/home/.treg/config.json" <<'PY'
+import json, sys
+d = json.loads(sys.argv[1])
+json.dump({"base_url": "http://localhost:18790", "token": d["token"], "active_org": d["org"],
+           "identity": True}, open(sys.argv[2], "w"))
+PY
+  slug=$(python3 -c 'import json,sys;print(json.loads(sys.argv[1])["org"])' "$resp")
+  (cd "$ROOT" && env -u UV_NATIVE_TLS uv run --quiet python agent_eval/grant_dev_credit.py "$slug" 50)
+  echo "$id $slug" >> "$OUT/teams.txt"
+  sed "s#__RUN_ID__#$id#;s#__RUN_LOG__#$OUT/logs/$id.argv.log#;s#__RUN_HOME__#$OUT/$id/home#" \
+    "$HERE/treg-wrapper.sh" > "$OUT/$id/bin/treg"
   chmod +x "$OUT/$id/bin/treg"
 done; done
 echo "runs in $OUT"

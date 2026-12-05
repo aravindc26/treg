@@ -1,0 +1,9 @@
+{
+    "id": "ibx_688b7adb344c",
+    "address": "alex@getacme-mail.com",
+    "domain": "getacme-mail.com",
+    "state": "new",
+    "warmup_days_left": 0,
+    "source": "created",
+    "next": "start warmup with velumail.email.warmup.start before sending"
+}

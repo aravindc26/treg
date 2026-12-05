@@ -44,6 +44,7 @@ endpoints:
     path: /v1/campaigns/{campaign_id}/start
     name: "Start a cold email campaign"
     summary: "Start a cold email campaign: send the sequence to every lead from warmed inboxes, with follow-ups on schedule. Pay per email sent."
+    note: "Needs a ready inbox: without one it answers 409 no_ready_inboxes, naming how to get one."
     input:
       pathParams:
         campaign_id: {type: string, required: true, note: "The id velumail.email.campaign.create returned.", example: cmp_0123456789ab}
@@ -127,4 +128,141 @@ endpoints:
     verified: '2026-12-05'
     added: '2026-12-05'
     example_response: examples/velumail.email.reply.json
+    docs_url: http://127.0.0.1:18899/docs
+
+  - id: velumail.email.send
+    domain: outreach
+    capability: email.send
+    platform: email
+    scope: any_account
+    method: POST
+    path: /v1/messages
+    name: "Send one email"
+    summary: "Send one email to one person from your ready sending inbox and get its message and thread ids. No ready inbox yet? The error names the setup steps."
+    note: "Without a ready inbox it answers 409 no_ready_inboxes, naming the fastest fix (velumail.email.prewarmed.buy) and the slower domain, inbox and warmup path."
+    input:
+      bodyType: json
+      body:
+        to: {type: string, required: true, format: email, note: "One recipient address.", example: "ada@example.com"}
+        subject: {type: string, required: true, example: "Quick question"}
+        body: {type: string, required: true, note: "Plain text body.", example: "Hi Ada, ..."}
+        from: {type: string, required: false, format: email, note: "A ready inbox of yours; the first ready one when absent."}
+        thread_id: {type: string, required: false, note: "Send as a follow-up in this thread.", example: thr_0123456789ab}
+    test_request: {body: {to: "ada@example.com", subject: "Hi", body: "Hello"}}
+    price:
+      value: '0.015'
+      currency: USD
+      per: 1
+      unit: item
+      note: "1.5 cents per email sent; a refused send is free."
+    verified: '2026-12-05'
+    added: '2026-12-05'
+    example_response: examples/velumail.email.send.json
+    docs_url: http://127.0.0.1:18899/docs
+
+  - id: velumail.email.prewarmed.buy
+    domain: outreach
+    capability: email.prewarmed.buy
+    platform: email
+    scope: any_account
+    method: POST
+    path: /v1/inboxes/prewarmed
+    name: "Buy pre-warmed inboxes"
+    summary: "Buy a pack of 3 already-warmed sending inboxes on a new domain, ready to send cold email now."
+    input:
+      bodyType: json
+      body:
+        domain: {type: string, required: false, note: "The domain to register; a generated one when absent.", example: "getacme-mail.com"}
+        names: {type: array, items: {type: string}, required: false, maxItems: 3, note: "Mailbox names; alex, sam and jordan when absent.", example: ["alex", "sam", "jordan"]}
+    test_request: {body: {domain: "getacme-mail.com"}}
+    price:
+      value: '25.50'
+      currency: USD
+      unit: call
+      note: "$15 for the first month of the 3 inboxes plus $10.50 for the domain."
+    verified: '2026-12-05'
+    added: '2026-12-05'
+    example_response: examples/velumail.email.prewarmed.buy.json
+    docs_url: http://127.0.0.1:18899/docs
+
+  - id: velumail.email.domain.buy
+    domain: outreach
+    capability: email.domain.buy
+    platform: email
+    scope: any_account
+    method: POST
+    path: /v1/domains
+    name: "Buy a sending domain"
+    summary: "Buy a domain for cold email with SPF, DKIM and DMARC configured."
+    note: "A new domain's inboxes need about 21 days of warmup before they send."
+    input:
+      bodyType: json
+      body:
+        domain: {type: string, required: true, example: "getacme-mail.com"}
+    test_request: {body: {domain: "getacme-mail.com"}}
+    price: {value: '10.50', currency: USD, unit: call}
+    verified: '2026-12-05'
+    added: '2026-12-05'
+    example_response: examples/velumail.email.domain.buy.json
+    docs_url: http://127.0.0.1:18899/docs
+
+  - id: velumail.email.inbox.create
+    domain: outreach
+    capability: email.inbox.create
+    platform: email
+    scope: any_account
+    method: POST
+    path: /v1/inboxes
+    name: "Create a sending inbox"
+    summary: "Create a sending inbox on a domain you bought."
+    note: "A new inbox sends nothing until velumail.email.warmup.start has run about 21 days."
+    input:
+      bodyType: json
+      body:
+        domain: {type: string, required: true, example: "getacme-mail.com"}
+        local_part: {type: string, required: true, note: "The part before the @.", example: alex}
+    test_request: {body: {domain: "getacme-mail.com", local_part: alex}}
+    price:
+      value: '5'
+      currency: USD
+      unit: call
+      note: "The inbox's first month."
+    verified: '2026-12-05'
+    added: '2026-12-05'
+    example_response: examples/velumail.email.inbox.create.json
+    docs_url: http://127.0.0.1:18899/docs
+
+  - id: velumail.email.warmup.start
+    domain: outreach
+    capability: email.warmup.start
+    platform: email
+    scope: any_account
+    method: POST
+    path: /v1/inboxes/{inbox_id}/warmup
+    name: "Start inbox warmup"
+    summary: "Start warming up a new sending inbox; it is ready to send in about 21 days."
+    input:
+      pathParams:
+        inbox_id: {type: string, required: true, note: "The id velumail.email.inbox.create returned.", example: ibx_0123456789ab}
+    test_request: {pathParams: {inbox_id: ibx_0123456789ab}}
+    price: {value: '0', currency: USD, unit: call}
+    verified: '2026-12-05'
+    added: '2026-12-05'
+    example_response: examples/velumail.email.warmup.start.json
+    docs_url: http://127.0.0.1:18899/docs
+
+  - id: velumail.email.inbox.status
+    domain: outreach
+    capability: email.inbox.status
+    platform: email
+    scope: any_account
+    method: GET
+    path: /v1/inboxes
+    name: "Sending inbox status"
+    summary: "List your sending inboxes with state (ready or warming), warmup days left and domains."
+    test_request: {queryParams: {}}
+    price: {value: '0', currency: USD, unit: call}
+    verified: '2026-12-05'
+    added: '2026-12-05'
+    example_response: examples/velumail.email.inbox.status.json
     docs_url: http://127.0.0.1:18899/docs

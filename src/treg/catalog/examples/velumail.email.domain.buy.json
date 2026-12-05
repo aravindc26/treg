@@ -1,0 +1,6 @@
+{
+    "domain": "getacme-mail.com",
+    "status": "active",
+    "dns": "SPF, DKIM and DMARC configured",
+    "price_usd": 10.5
+}

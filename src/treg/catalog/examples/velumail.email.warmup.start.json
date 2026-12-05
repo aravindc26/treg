@@ -1,0 +1,9 @@
+{
+    "id": "ibx_688b7adb344c",
+    "address": "alex@getacme-mail.com",
+    "domain": "getacme-mail.com",
+    "state": "warming",
+    "warmup_days_left": 21,
+    "source": "created",
+    "ready_in_days": 21
+}
