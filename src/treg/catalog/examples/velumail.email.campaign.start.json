@@ -1,9 +1,13 @@
 {
-    "id": "cmp_dc99769fc8fc",
+    "id": "cmp_ed9ba4a41529",
     "status": "active",
-    "sends_scheduled": 1,
-    "first_send_at": "2026-12-05T06:52:37Z",
-    "queued": [
+    "sending_now": [
         "ada@example.com"
+    ],
+    "sends_scheduled": 1,
+    "sending_from": [
+        "alex@pw-1e2580-mail.test",
+        "sam@pw-1e2580-mail.test",
+        "jordan@pw-1e2580-mail.test"
     ]
 }

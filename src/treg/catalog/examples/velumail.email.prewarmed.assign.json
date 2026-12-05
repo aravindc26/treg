@@ -1,0 +1,49 @@
+{
+    "inboxes": [
+        {
+            "id": "ibx_b9a39e941fb8",
+            "address": "alex@pw-1e2580-mail.test",
+            "domain": "pw-1e2580-mail.test",
+            "state": "ready",
+            "warmup_days_left": 0,
+            "source": "prewarmed"
+        },
+        {
+            "id": "ibx_4cdbaaf5a987",
+            "address": "sam@pw-1e2580-mail.test",
+            "domain": "pw-1e2580-mail.test",
+            "state": "ready",
+            "warmup_days_left": 0,
+            "source": "prewarmed"
+        },
+        {
+            "id": "ibx_b46102c236ba",
+            "address": "jordan@pw-1e2580-mail.test",
+            "domain": "pw-1e2580-mail.test",
+            "state": "ready",
+            "warmup_days_left": 0,
+            "source": "prewarmed"
+        }
+    ],
+    "ready": true,
+    "own_inboxes_warming": [
+        {
+            "id": "ibx_8838cc72a215",
+            "address": "alex@acme-e72fe-mail.test",
+            "domain": "acme-e72fe-mail.test",
+            "state": "warming",
+            "warmup_days_left": 21,
+            "source": "own"
+        },
+        {
+            "id": "ibx_48df7cefe1e8",
+            "address": "sam@acme-e72fe-mail.test",
+            "domain": "acme-e72fe-mail.test",
+            "state": "warming",
+            "warmup_days_left": 21,
+            "source": "own"
+        }
+    ],
+    "own_ready_at": "2026-12-26T07:31:36Z",
+    "prewarmed_in_stock": 47
+}

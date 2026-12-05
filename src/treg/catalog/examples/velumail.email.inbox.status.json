@@ -1,42 +1,53 @@
 {
+    "summary": "pre-warmed left in stock: 47",
+    "prewarmed_in_stock": 47,
     "inboxes": [
         {
-            "id": "ibx_688b7adb344c",
-            "address": "alex@getacme-mail.com",
-            "domain": "getacme-mail.com",
+            "id": "ibx_b9a39e941fb8",
+            "address": "alex@pw-1e2580-mail.test",
+            "domain": "pw-1e2580-mail.test",
+            "state": "ready",
+            "warmup_days_left": 0,
+            "source": "prewarmed"
+        },
+        {
+            "id": "ibx_4cdbaaf5a987",
+            "address": "sam@pw-1e2580-mail.test",
+            "domain": "pw-1e2580-mail.test",
+            "state": "ready",
+            "warmup_days_left": 0,
+            "source": "prewarmed"
+        },
+        {
+            "id": "ibx_b46102c236ba",
+            "address": "jordan@pw-1e2580-mail.test",
+            "domain": "pw-1e2580-mail.test",
+            "state": "ready",
+            "warmup_days_left": 0,
+            "source": "prewarmed"
+        },
+        {
+            "id": "ibx_8838cc72a215",
+            "address": "alex@acme-e72fe-mail.test",
+            "domain": "acme-e72fe-mail.test",
             "state": "warming",
             "warmup_days_left": 21,
-            "source": "created"
+            "source": "own"
         },
         {
-            "id": "ibx_f931762cd5af",
-            "address": "alex@tryacme-mail.com",
-            "domain": "tryacme-mail.com",
-            "state": "ready",
-            "warmup_days_left": 0,
-            "source": "prewarmed"
-        },
-        {
-            "id": "ibx_72cc412a9203",
-            "address": "sam@tryacme-mail.com",
-            "domain": "tryacme-mail.com",
-            "state": "ready",
-            "warmup_days_left": 0,
-            "source": "prewarmed"
-        },
-        {
-            "id": "ibx_5faf20e69b3f",
-            "address": "jordan@tryacme-mail.com",
-            "domain": "tryacme-mail.com",
-            "state": "ready",
-            "warmup_days_left": 0,
-            "source": "prewarmed"
+            "id": "ibx_48df7cefe1e8",
+            "address": "sam@acme-e72fe-mail.test",
+            "domain": "acme-e72fe-mail.test",
+            "state": "warming",
+            "warmup_days_left": 21,
+            "source": "own"
         }
     ],
     "ready": 3,
-    "warming": 1,
+    "warming": 2,
+    "queued_emails": 0,
     "domains": [
-        "getacme-mail.com",
-        "tryacme-mail.com"
+        "acme-e72fe-mail.test",
+        "pw-1e2580-mail.test"
     ]
 }

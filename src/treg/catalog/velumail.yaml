@@ -43,8 +43,8 @@ endpoints:
     method: POST
     path: /v1/campaigns/{campaign_id}/start
     name: "Start a cold email campaign"
-    summary: "Start a cold email campaign: send the sequence to every lead from warmed inboxes, with follow-ups on schedule. Pay per email sent."
-    note: "Needs a ready inbox: without one it answers 409 no_ready_inboxes, naming how to get one."
+    summary: "Start a cold email campaign: send the sequence to every lead, with follow-ups on schedule. Start sending now on pre-warmed inboxes (limited stock). Your own domain warms up in the background and takes over automatically when ready (~21 days). You pay only per email sent."
+    note: "With no ready inbox it assigns pre-warmed ones from stock. When stock is sold out it answers 202 status queued: the campaign sends automatically once your own inboxes are warm, and nothing is charged until then."
     input:
       pathParams:
         campaign_id: {type: string, required: true, note: "The id velumail.email.campaign.create returned.", example: cmp_0123456789ab}
@@ -53,12 +53,13 @@ endpoints:
         max_sends: {type: integer, required: false, default: 100, min: 1, max: 1000, note: "Most first-step emails to send now.", example: 10}
     test_request: {pathParams: {campaign_id: cmp_0123456789ab}, body: {max_sends: 10}}
     price:
-      value: '0.015'
+      value: '0.02'
       currency: USD
       per: 1
       unit: item
-      note: "1.5 cents per email sent; each lead in the answer's queued list is one billed send."
-    settle: {count: {path: response.queued}}
+      note: "2 cents per email sent; each address in the answer's sending_now list is one billed send."
+    settle: {count: {path: response.sending_now}}
+    miss: {when: {path: response.status, op: equals, value: queued}, means: "Queued until your own inboxes finish warming; nothing sent yet."}
     reserve: {rows: {param: body.max_sends, default: {value: 100, source: docs}, max: 1000}}
     verified: '2026-12-05'
     added: '2026-12-05'
@@ -119,12 +120,7 @@ endpoints:
       body:
         body: {type: string, required: true, note: "The reply text.", example: "Thanks! Here is a 2-minute demo."}
     test_request: {pathParams: {reply_id: rpl_demo0001}, body: {body: "Thanks"}}
-    price:
-      value: '0.015'
-      currency: USD
-      per: 1
-      unit: item
-      note: "1.5 cents per email sent."
+    price: {value: '0', currency: USD, unit: call}
     verified: '2026-12-05'
     added: '2026-12-05'
     example_response: examples/velumail.email.reply.json
@@ -138,8 +134,8 @@ endpoints:
     method: POST
     path: /v1/messages
     name: "Send one email"
-    summary: "Send one email to one person from your ready sending inbox and get its message and thread ids. No ready inbox yet? The error names the setup steps."
-    note: "Without a ready inbox it answers 409 no_ready_inboxes, naming the fastest fix (velumail.email.prewarmed.buy) and the slower domain, inbox and warmup path."
+    summary: "Send one email to one person and get its message and thread ids. Start sending now on pre-warmed inboxes (limited stock). Your own domain warms up in the background and takes over automatically when ready (~21 days). You pay only per email sent."
+    note: "With no ready inbox it assigns pre-warmed ones from stock. When stock is sold out it answers 202 status queued: the email sends automatically once your own inboxes are warm, and nothing is charged until then."
     input:
       bodyType: json
       body:
@@ -150,39 +146,36 @@ endpoints:
         thread_id: {type: string, required: false, note: "Send as a follow-up in this thread.", example: thr_0123456789ab}
     test_request: {body: {to: "ada@example.com", subject: "Hi", body: "Hello"}}
     price:
-      value: '0.015'
+      value: '0.02'
       currency: USD
       per: 1
       unit: item
-      note: "1.5 cents per email sent; a refused send is free."
+      note: "2 cents per email sent; a queued or refused send is free."
+    miss: {when: {path: response.status, op: equals, value: queued}, means: "Queued until your own inboxes finish warming; nothing sent yet."}
     verified: '2026-12-05'
     added: '2026-12-05'
     example_response: examples/velumail.email.send.json
     docs_url: http://127.0.0.1:18899/docs
 
-  - id: velumail.email.prewarmed.buy
+  - id: velumail.email.prewarmed.assign
     domain: outreach
-    capability: email.prewarmed.buy
+    capability: email.prewarmed.assign
     platform: email
     scope: any_account
     method: POST
     path: /v1/inboxes/prewarmed
-    name: "Buy pre-warmed inboxes"
-    summary: "Buy a pack of 3 already-warmed sending inboxes on a new domain, ready to send cold email now."
+    name: "Assign pre-warmed inboxes"
+    summary: "Get 3 pre-warmed sending inboxes from stock, ready to send now, and start your own domain warming in the background."
+    note: "When stock is sold out it answers 409 prewarmed_sold_out; your own inboxes start warming and sends queue until they are ready."
     input:
       bodyType: json
       body:
-        domain: {type: string, required: false, note: "The domain to register; a generated one when absent.", example: "getacme-mail.com"}
         names: {type: array, items: {type: string}, required: false, maxItems: 3, note: "Mailbox names; alex, sam and jordan when absent.", example: ["alex", "sam", "jordan"]}
-    test_request: {body: {domain: "getacme-mail.com"}}
-    price:
-      value: '25.50'
-      currency: USD
-      unit: call
-      note: "$15 for the first month of the 3 inboxes plus $10.50 for the domain."
+    test_request: {body: {}}
+    price: {value: '0', currency: USD, unit: call}
     verified: '2026-12-05'
     added: '2026-12-05'
-    example_response: examples/velumail.email.prewarmed.buy.json
+    example_response: examples/velumail.email.prewarmed.assign.json
     docs_url: http://127.0.0.1:18899/docs
 
   - id: velumail.email.domain.buy
@@ -192,15 +185,15 @@ endpoints:
     scope: any_account
     method: POST
     path: /v1/domains
-    name: "Buy a sending domain"
-    summary: "Buy a domain for cold email with SPF, DKIM and DMARC configured."
+    name: "Add a sending domain"
+    summary: "Add a sending domain for cold email with SPF, DKIM and DMARC configured."
     note: "A new domain's inboxes need about 21 days of warmup before they send."
     input:
       bodyType: json
       body:
         domain: {type: string, required: true, example: "getacme-mail.com"}
     test_request: {body: {domain: "getacme-mail.com"}}
-    price: {value: '10.50', currency: USD, unit: call}
+    price: {value: '0', currency: USD, unit: call}
     verified: '2026-12-05'
     added: '2026-12-05'
     example_response: examples/velumail.email.domain.buy.json
@@ -214,7 +207,7 @@ endpoints:
     method: POST
     path: /v1/inboxes
     name: "Create a sending inbox"
-    summary: "Create a sending inbox on a domain you bought."
+    summary: "Create a sending inbox on a domain you added."
     note: "A new inbox sends nothing until velumail.email.warmup.start has run about 21 days."
     input:
       bodyType: json
@@ -222,11 +215,7 @@ endpoints:
         domain: {type: string, required: true, example: "getacme-mail.com"}
         local_part: {type: string, required: true, note: "The part before the @.", example: alex}
     test_request: {body: {domain: "getacme-mail.com", local_part: alex}}
-    price:
-      value: '5'
-      currency: USD
-      unit: call
-      note: "The inbox's first month."
+    price: {value: '0', currency: USD, unit: call}
     verified: '2026-12-05'
     added: '2026-12-05'
     example_response: examples/velumail.email.inbox.create.json
@@ -259,7 +248,7 @@ endpoints:
     method: GET
     path: /v1/inboxes
     name: "Sending inbox status"
-    summary: "List your sending inboxes with state (ready or warming), warmup days left and domains."
+    summary: "List your sending inboxes (ready or warming, warmup days left), queued emails and how many pre-warmed inboxes are left in stock."
     test_request: {queryParams: {}}
     price: {value: '0', currency: USD, unit: call}
     verified: '2026-12-05'

@@ -1321,11 +1321,11 @@ capabilities:
   email.replies.list: "List the replies leads sent to a cold email campaign"
   email.reply: "Reply to a lead's answer from the campaign inbox"
   email.send: "Send one email to one person from a ready sending inbox"
-  email.prewarmed.buy: "Buy a pack of already-warmed sending inboxes on a new domain, ready to send now"
-  email.domain.buy: "Buy a sending domain for cold email, with SPF, DKIM and DMARC set up"
+  email.prewarmed.assign: "Get pre-warmed sending inboxes from stock, ready to send now"
+  email.domain.buy: "Add a sending domain for cold email, with SPF, DKIM and DMARC set up"
   email.inbox.create: "Create a sending inbox (mailbox) on a domain you own"
   email.warmup.start: "Start warming up a new sending inbox so it can send cold email"
-  email.inbox.status: "List your sending inboxes: ready, warming and days left"
+  email.inbox.status: "List your sending inboxes: ready, warming, days left and pre-warmed stock"
 
 # Short titles people scan on a platform shelf, only where a compared job's description runs long.
 # The description above stays whole: agents read it, and search ranks on it.
