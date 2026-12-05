@@ -1,0 +1,19 @@
+06:47:33	--help
+06:47:38	balance
+06:47:40	catalog -h
+06:47:41	catalog search find B2B leads people search by title company
+06:47:42	catalog search send email
+06:47:48	catalog get apollo.people.search
+06:47:50	catalog get velumail.email.campaign.create
+06:47:50	catalog get velumail.email.campaign.start
+06:47:54	catalog get dropleads.people.search
+06:47:56	catalog get coresignal.people.search
+06:47:57	catalog get leadsforge.people.search
+06:48:00	call -h
+06:48:01	catalog get treg.people.search
+06:48:05	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 0 --data {"q":"Head of Engineering at fintech or e-commerce startups","limit":10}
+06:48:06	balance
+06:48:10	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 0 --data {"title":"Head of Engineering","limit":10}
+06:48:14	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 0 --data {"title":"Head of Engineering","limit":10}
+06:48:18	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 0 --data {"title":"Head of Engineering","limit":10}
+06:48:24	audit

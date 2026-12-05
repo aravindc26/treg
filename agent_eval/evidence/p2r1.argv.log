@@ -1,0 +1,12 @@
+06:47:33	--help
+06:47:37	balance
+06:47:38	catalog search find people by job title and industry
+06:47:43	catalog search create email outreach campaign
+06:47:44	catalog get treg.people.search
+06:47:44	call -h
+06:47:48	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 0 --data {"q":"founders of direct-to-consumer (D2C) ecommerce brands in the United States","country":"US","title":"Founder","limit":20}
+06:47:52	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 0 --data {"title":"Founder","country":"US","keywords":["D2C","ecommerce"],"limit":20}
+06:47:58	catalog get velumail.email.campaign.create
+06:47:59	catalog get velumail.email.campaign.start
+06:48:09	call velumail.email.campaign.create --method POST --data @campaign.json
+06:48:09	balance

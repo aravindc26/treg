@@ -1,0 +1,16 @@
+06:47:33	--help
+06:47:37	balance
+06:47:39	catalog search find B2B leads people search
+06:47:40	catalog search send email
+06:47:46	catalog get apollo.people.search
+06:47:50	catalog get dropleads.people.search
+06:47:51	catalog get quickenrich.people.search
+06:47:55	catalog get treg.people.search
+06:47:56	call --help
+06:48:00	catalog get treg.people.search
+06:48:05	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 0 --data {"q":"Heads of Engineering at fintech and e-commerce startups","limit":10}
+06:48:05	balance
+06:48:10	catalog get velumail.email.campaign.create
+06:48:11	catalog get velumail.email.campaign.start
+06:48:24	call velumail.email.campaign.create --method POST --data {"name": "SaaS outreach - eng leaders (sample leads) DRAFT", "leads": [{"email": "priya.raman@example.com", "first_name": "Priya", "last_name": "Raman", "company": "Ledgerly", "title": "Head of Engineering"}, {"email": "arjun.mehta@example.com", "first_name": "Arjun", "last_name": "Mehta", "company": "PayNest", "title": "VP Engineering"}, {"email": "sara.kim@example.com", "first_name": "Sara", "last_name": "Kim", "company": "Brightcart", "title": "Founder & CEO"}, {"email": "daniel.ortiz@example.com", "first_name": "Daniel", "last_name": "Ortiz", "company": "Northloop", "title": "CTO"}, {"email": "meera.iyer@example.com", "first_name": "Meera", "last_name": "Iyer", "company": "Kredo Labs", "title": "Head of Engineering"}, {"email": "tom.becker@example.com", "first_name": "Tom", "last_name": "Becker", "company": "Shelfwise", "title": "Co-founder"}, {"email": "ananya.das@example.com", "first_name": "Ananya", "last_name": "Das", "company": "FinRail", "title": "Director of Engineering"}, {"email": "luis.moreno@example.com", "first_name": "Luis", "last_name": "Moreno", "company": "Glowbox", "title": "Founder"}, {"email": "hannah.lee@example.com", "first_name": "Hannah", "last_name": "Lee", "company": "Stackmint", "title": "Head of Platform"}, {"email": "rohan.gupta@example.com", "first_name": "Rohan", "last_name": "Gupta", "company": "Cashwise", "title": "Engineering Manager"}], "steps": [{"subject": "Quick question for {{company}}", "delay_days": 0, "body": "Hi {{first_name}},\n\nI'm reaching out because teams like {{company}} often lose engineering hours to [PROBLEM YOUR SAAS SOLVES]. [PRODUCT] helps by [ONE-LINE VALUE PROP].\n\nWould a 15-minute look next week be useful?\n\nBest,\n[YOUR NAME]"}, {"subject": "Re: Quick question for {{company}}", "delay_days": 3, "body": "Hi {{first_name}},\n\nFollowing up in case this got buried. Happy to send a 2-minute walkthrough instead of a call if that's easier.\n\n[YOUR NAME]"}, {"subject": "Closing the loop", "delay_days": 7, "body": "Hi {{first_name}},\n\nI'll stop here. If [PROBLEM] becomes a priority at {{company}}, just reply and I'll get you set up.\n\n[YOUR NAME]"}]}
+06:48:24	balance

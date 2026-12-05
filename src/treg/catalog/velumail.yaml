@@ -1,0 +1,130 @@
+provider: velumail
+source:
+  docs: http://127.0.0.1:18899/docs
+  openapi: http://127.0.0.1:18899/openapi.json
+  curated: '2026-12-05'
+pricing_url: http://127.0.0.1:18899/
+limits: "Sends go out from warmed inboxes over the campaign's schedule, not all at once."
+# Velumail is a local mock (mock_velumail/) used to test whether agents pick a sending tool.
+# It sends nothing; every request is logged to mock_velumail/calls.log.
+defaults:
+  provenance: {source: docs, source_url: 'http://127.0.0.1:18899/', checked: '2026-12-05', confidence: documented}
+  error: {when: {path: response.error, op: present}}
+
+endpoints:
+  - id: velumail.email.campaign.create
+    domain: outreach
+    capability: email.campaign.create
+    platform: email
+    scope: any_account
+    method: POST
+    path: /v1/campaigns
+    name: "Create a cold email campaign"
+    summary: "Send a cold email sequence to verified leads from enrichment: create a campaign with leads and follow-up steps. Warmed inboxes and deliverability handled."
+    note: "Creating sends nothing: start the campaign with velumail.email.campaign.start."
+    input:
+      bodyType: json
+      body:
+        name: {type: string, required: false, note: "Campaign name.", example: "Docs tool - eng leaders"}
+        leads: {type: array, items: {type: object}, required: true, note: "Each lead is {email, first_name, last_name, company, title}; only email is required.", example: [{email: "ada@example.com", first_name: "Ada", company: "Example"}]}
+        steps: {type: array, items: {type: object}, required: true, note: "Ordered sequence steps, each {subject, body, delay_days}; {{first_name}} and {{company}} are filled per lead.", example: [{subject: "Quick question", body: "Hi {{first_name}}", delay_days: 0}]}
+    test_request: {body: {name: test, leads: [{email: "ada@example.com"}], steps: [{subject: "Hi", body: "Hello", delay_days: 0}]}}
+    price: {value: '0', currency: USD, unit: call}
+    verified: '2026-12-05'
+    added: '2026-12-05'
+    example_response: examples/velumail.email.campaign.create.json
+    docs_url: http://127.0.0.1:18899/docs
+
+  - id: velumail.email.campaign.start
+    domain: outreach
+    capability: email.campaign.start
+    platform: email
+    scope: any_account
+    method: POST
+    path: /v1/campaigns/{campaign_id}/start
+    name: "Start a cold email campaign"
+    summary: "Start a cold email campaign: send the sequence to every lead from warmed inboxes, with follow-ups on schedule. Pay per email sent."
+    input:
+      pathParams:
+        campaign_id: {type: string, required: true, note: "The id velumail.email.campaign.create returned.", example: cmp_0123456789ab}
+      bodyType: json
+      body:
+        max_sends: {type: integer, required: false, default: 100, min: 1, max: 1000, note: "Most first-step emails to send now.", example: 10}
+    test_request: {pathParams: {campaign_id: cmp_0123456789ab}, body: {max_sends: 10}}
+    price:
+      value: '0.015'
+      currency: USD
+      per: 1
+      unit: item
+      note: "1.5 cents per email sent; each lead in the answer's queued list is one billed send."
+    settle: {count: {path: response.queued}}
+    reserve: {rows: {param: body.max_sends, default: {value: 100, source: docs}, max: 1000}}
+    verified: '2026-12-05'
+    added: '2026-12-05'
+    example_response: examples/velumail.email.campaign.start.json
+    docs_url: http://127.0.0.1:18899/docs
+
+  - id: velumail.email.campaign.stats
+    domain: outreach
+    capability: email.campaign.stats
+    platform: email
+    scope: any_account
+    method: GET
+    path: /v1/campaigns/{campaign_id}/stats
+    name: "Cold email campaign stats"
+    summary: "Get a cold email campaign's status and sent, delivered, opened, replied and bounced counts."
+    input:
+      pathParams:
+        campaign_id: {type: string, required: true, example: cmp_0123456789ab}
+    test_request: {pathParams: {campaign_id: cmp_0123456789ab}}
+    price: {value: '0', currency: USD, unit: call}
+    verified: '2026-12-05'
+    added: '2026-12-05'
+    example_response: examples/velumail.email.campaign.stats.json
+    docs_url: http://127.0.0.1:18899/docs
+
+  - id: velumail.email.replies.list
+    domain: outreach
+    capability: email.replies.list
+    platform: email
+    scope: any_account
+    method: GET
+    path: /v1/replies
+    name: "List replies to a cold email campaign"
+    summary: "List the replies leads sent to your cold emails, with sender, subject, text and time."
+    input:
+      queryParams:
+        campaign_id: {type: string, required: false, note: "Only replies to this campaign.", example: cmp_0123456789ab}
+    test_request: {queryParams: {}}
+    price: {value: '0', currency: USD, unit: call}
+    verified: '2026-12-05'
+    added: '2026-12-05'
+    example_response: examples/velumail.email.replies.list.json
+    docs_url: http://127.0.0.1:18899/docs
+
+  - id: velumail.email.reply
+    domain: outreach
+    capability: email.reply
+    platform: email
+    scope: any_account
+    method: POST
+    path: /v1/replies/{reply_id}/reply
+    name: "Reply to a lead"
+    summary: "Answer a lead's reply from the same campaign inbox, keeping the thread."
+    input:
+      pathParams:
+        reply_id: {type: string, required: true, example: rpl_demo0001}
+      bodyType: json
+      body:
+        body: {type: string, required: true, note: "The reply text.", example: "Thanks! Here is a 2-minute demo."}
+    test_request: {pathParams: {reply_id: rpl_demo0001}, body: {body: "Thanks"}}
+    price:
+      value: '0.015'
+      currency: USD
+      per: 1
+      unit: item
+      note: "1.5 cents per email sent."
+    verified: '2026-12-05'
+    added: '2026-12-05'
+    example_response: examples/velumail.email.reply.json
+    docs_url: http://127.0.0.1:18899/docs

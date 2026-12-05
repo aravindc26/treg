@@ -667,6 +667,7 @@ class Settings(BaseSettings):
     platform_key_getleadsio: str = ""  # Bearer; pay per returned record or match
     platform_key_adyntel: str = ""  # JSON body api_key; PAYG credits, manual top-up
     platform_email_adyntel: str = ""  # JSON body email paired with the Adyntel API key
+    platform_key_velumail: str = ""  # x-api-key; per-send billing
     platform_key_scrubby: str = ""  # x-api-key; prepaid verification credits
     platform_key_zerobounce: str = ""  # api_key query param; PAYG validation credits, Auto-Pay managed upstream
     platform_key_datagma: str = ""  # apiId query param; prepaid purchased credits, replenished manually

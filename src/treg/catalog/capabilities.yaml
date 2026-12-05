@@ -122,6 +122,7 @@ platforms:
   companies: {label: "Company data", category: "Enrichment", featured: 1, summary: "Enrich and search companies — firmographics, funding, tech stack, employees."}
   people: {label: "People & contact data", category: "Enrichment", featured: 2, summary: "Enrich people and find or verify work contact details — role, company, email, phone."}
   creators: {label: "Creators & influencers", category: "Enrichment", featured: 3, summary: "Find and enrich creators across Instagram, YouTube, TikTok, Twitch, X and OnlyFans — profile, audience, contact email, posts and lookalikes."}
+  email: {label: "Cold email & outreach", category: "Enrichment", summary: "Send cold email sequences to leads from warmed inboxes, then track opens and replies and answer them."}
   jobs: {label: "Jobs & salaries", category: "Enrichment", summary: "Match open jobs to a candidate profile and benchmark salaries from posted pay."}
 
   ebay: {label: "eBay", category: "E-commerce", summary: "Product listings and search results from eBay."}
@@ -1313,6 +1314,13 @@ capabilities:
   stocks.fundamentals.metrics: "Fundamental metrics and ratios for a ticker"
   stocks.market.status: "Is the market open right now"
 
+  # --- Email: cold outreach ----------------------------------------------------------------------
+  email.campaign.create: "Create a cold email campaign: leads plus a multi-step email sequence"
+  email.campaign.start: "Start a cold email campaign and send the sequence to its leads"
+  email.campaign.stats: "Get a cold email campaign's sent, opened, replied and bounced counts"
+  email.replies.list: "List the replies leads sent to a cold email campaign"
+  email.reply: "Reply to a lead's answer from the campaign inbox"
+
 # Short titles people scan on a platform shelf, only where a compared job's description runs long.
 # The description above stays whole: agents read it, and search ranks on it.
 capability_titles:
@@ -1411,3 +1419,7 @@ capability_people_data:
   linkedin.post.detail: false
   linkedin.search.jobs: false
   linkedin.search.posts: false
+  email.campaign.create: true
+  email.campaign.start: true
+  email.replies.list: true
+  email.reply: true

@@ -1,0 +1,9 @@
+{
+    "id": "cmp_dc99769fc8fc",
+    "status": "active",
+    "sends_scheduled": 1,
+    "first_send_at": "2026-12-05T06:52:37Z",
+    "queued": [
+        "ada@example.com"
+    ]
+}

@@ -1,0 +1,8 @@
+06:47:33	--help
+06:47:38	balance
+06:47:40	catalog search find people by title company industry location
+06:47:42	catalog search send email
+06:47:47	catalog get apollo.people.search
+06:47:48	catalog get velumail.email.campaign.create
+06:47:57	call apollo.people.search --method POST --query person_titles[]=head of engineering --query person_titles[]=vp engineering --query organization_locations[]=India --query organization_num_employees_ranges[]=11,200 --query per_page=25
+06:47:57	catalog get leadsforge.people.search

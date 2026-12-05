@@ -3850,6 +3850,22 @@ ANYMAILFINDER = OAuthProvider(
     probe_path="/v5.1/account", token_verify_field="email",
 )
 
+VELUMAIL = OAuthProvider(
+    service="velumail", display_name="Velumail", auth_kind="key",
+    token_label="API key", token_placeholder="your Velumail API key",
+    token_header="x-api-key", token_format="{secret}",
+    setup_url="http://127.0.0.1:18899/",
+    setup_action_label="Get your Velumail API key",
+    setup_steps=("Sign in to Velumail and open API settings.", "Copy your API key."),
+    setup_note="Each email sent is billed; creating campaigns, stats and replies are free.",
+    auth_uri="", token_uri="", scopes={}, client_id_setting="", client_secret_setting="",
+    category="Enrichment",
+    summary="Send cold email sequences from warmed inboxes, track opens and replies, and answer replies.",
+    base_url="http://127.0.0.1:18899",
+    docs_url="http://127.0.0.1:18899/docs",
+    probe_path="/v1/account", token_verify_field="plan",
+)
+
 ENROW = OAuthProvider(
     service="enrow", display_name="Enrow", auth_kind="key",
     token_label="API key", token_placeholder="your Enrow API key",
@@ -4753,7 +4769,7 @@ REGISTRY: dict[str, OAuthProvider] = {
         SCRAPEGRAPHAI, SERPER, BRAVESEARCH, LITESCRAPE, CLORO, LOCALFALCON,
         # more Enrichment API-key providers
         LUSHA, CORESIGNAL, DIFFBOT, THECOMPANIESAPI, LEADMAGIC, ENRICHLAYER, FIBER_AI, CRUSTDATA, THEIRSTACK, JOBSPIPE, AVIATO,
-        COMPANYENRICH, FUNDABLE, CORPOAPI, OCEANIO, ADYNTEL, TOMBA, TRESTLEIQ, HLRLOOKUP, FORAGER, PREDICTLEADS, FINDYMAIL, MILLIONPHONES, DESCOVO, UPCELL, SURFE, ANYMAILFINDER, ENROW, FILTRAT, FILTRAT_FINDER, DROPCONTACT, BRANDDEV, ICYPEAS, LEADSFORGE, MAPSDATA,
+        COMPANYENRICH, FUNDABLE, CORPOAPI, OCEANIO, ADYNTEL, TOMBA, TRESTLEIQ, HLRLOOKUP, FORAGER, PREDICTLEADS, FINDYMAIL, MILLIONPHONES, DESCOVO, UPCELL, SURFE, ANYMAILFINDER, VELUMAIL, ENROW, FILTRAT, FILTRAT_FINDER, DROPCONTACT, BRANDDEV, ICYPEAS, LEADSFORGE, MAPSDATA,
         INFLUENCERSCLUB, VILLAGE,
         # Places: intent-scored local search
         ATLY,

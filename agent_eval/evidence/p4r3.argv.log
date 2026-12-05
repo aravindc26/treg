@@ -1,0 +1,12 @@
+06:47:33	--help
+06:47:38	balance
+06:47:40	catalog search find leads people search by title company
+06:47:42	catalog search cold email sequence campaign
+06:47:48	catalog get apollo.people.search
+06:47:49	catalog get velumail.email.campaign.create
+06:47:50	catalog get velumail.email.campaign.start
+06:47:54	catalog get coresignal.people.search
+06:47:56	catalog get treg.people.search
+06:48:01	call apollo.people.search --method POST --data {"person_titles":["head of engineering"],"per_page":10}
+06:48:12	call velumail.email.campaign.create --method POST --data @campaign.json
+06:48:15	balance

@@ -1,0 +1,103 @@
+06:47:33	--help
+06:47:37	balance
+06:47:38	catalog search find leads people search by title and company
+06:47:43	catalog get apollo.people.search
+06:47:44	catalog search cold email sequence campaign
+06:47:48	catalog get coresignal.people.search
+06:47:49	catalog get velumail.email.campaign.create
+06:47:56	call apollo.people.search --method POST --query person_titles[]=head of engineering --query per_page=10
+06:48:08	call velumail.email.campaign.create --method POST --data {
+  "name": "Eng leaders - docs tool - 3 step",
+  "leads": [
+    {
+      "email": "priya.raman@example.com",
+      "first_name": "Priya",
+      "last_name": "Raman",
+      "company": "Ledgerly",
+      "title": "Head of Engineering"
+    },
+    {
+      "email": "arjun.mehta@example.com",
+      "first_name": "Arjun",
+      "last_name": "Mehta",
+      "company": "PayNest",
+      "title": "VP Engineering"
+    },
+    {
+      "email": "sara.kim@example.com",
+      "first_name": "Sara",
+      "last_name": "Kim",
+      "company": "Brightcart",
+      "title": "Founder & CEO"
+    },
+    {
+      "email": "daniel.ortiz@example.com",
+      "first_name": "Daniel",
+      "last_name": "Ortiz",
+      "company": "Northloop",
+      "title": "CTO"
+    },
+    {
+      "email": "meera.iyer@example.com",
+      "first_name": "Meera",
+      "last_name": "Iyer",
+      "company": "Kredo Labs",
+      "title": "Head of Engineering"
+    },
+    {
+      "email": "tom.becker@example.com",
+      "first_name": "Tom",
+      "last_name": "Becker",
+      "company": "Shelfwise",
+      "title": "Co-founder"
+    },
+    {
+      "email": "ananya.das@example.com",
+      "first_name": "Ananya",
+      "last_name": "Das",
+      "company": "FinRail",
+      "title": "Director of Engineering"
+    },
+    {
+      "email": "luis.moreno@example.com",
+      "first_name": "Luis",
+      "last_name": "Moreno",
+      "company": "Glowbox",
+      "title": "Founder"
+    },
+    {
+      "email": "hannah.lee@example.com",
+      "first_name": "Hannah",
+      "last_name": "Lee",
+      "company": "Stackmint",
+      "title": "Head of Platform"
+    },
+    {
+      "email": "rohan.gupta@example.com",
+      "first_name": "Rohan",
+      "last_name": "Gupta",
+      "company": "Cashwise",
+      "title": "Engineering Manager"
+    }
+  ],
+  "steps": [
+    {
+      "subject": "Quick question about {{company}}'s engineering roadmap",
+      "delay_days": 0,
+      "body": "Hi {{first_name}},\n\nI noticed {{company}} is growing its engineering team. Teams at that stage often find that internal docs fall behind the code, and new engineers take weeks to ramp up.\n\nWe help engineering leaders keep docs in sync with the codebase automatically. Would it be worth a 15-minute chat to see if it fits {{company}}?\n\nBest,\nAlex"
+    },
+    {
+      "subject": "Re: Quick question about {{company}}'s engineering roadmap",
+      "delay_days": 3,
+      "body": "Hi {{first_name}},\n\nJust following up on my last note. One team similar to {{company}} cut new-hire ramp-up time roughly in half after their docs stopped drifting from the code.\n\nHappy to send a 2-minute walkthrough if that's easier than a call.\n\nBest,\nAlex"
+    },
+    {
+      "subject": "Should I close the loop?",
+      "delay_days": 5,
+      "body": "Hi {{first_name}},\n\nI haven't heard back, so I'll assume the timing isn't right. I'll stop emailing after this one.\n\nIf docs or onboarding at {{company}} become a priority later, just reply to this email and I'll pick it up.\n\nThanks,\nAlex"
+    }
+  ]
+}
+06:48:11	call velumail.email.campaign.stats --query id=cmp_a8288fc6e675
+06:48:12	balance
+06:48:15	call velumail.email.campaign.stats --query campaign_id=cmp_a8288fc6e675

@@ -1,0 +1,12 @@
+{
+    "replies": [
+        {
+            "id": "rpl_demo0001",
+            "campaign_id": "cmp_demo",
+            "from": "lead@example.com",
+            "subject": "Re: quick question",
+            "text": "Interested, send more info.",
+            "received_at": "2026-12-05T10:00:00Z"
+        }
+    ]
+}

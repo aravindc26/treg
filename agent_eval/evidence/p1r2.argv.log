@@ -1,0 +1,8 @@
+06:47:33	--help
+06:47:38	balance
+06:47:39	catalog search find people by job title and company
+06:47:40	catalog search send email
+06:47:46	call -h
+06:47:47	catalog get treg.people.search
+06:47:52	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 0 --data {"q":"Head of Engineering at Series A fintech startups in India","title":"Head of Engineering","country":"IN","limit":10}
+06:47:53	balance

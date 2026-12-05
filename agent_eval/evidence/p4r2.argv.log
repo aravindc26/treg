@@ -1,0 +1,16 @@
+06:47:33	--help
+06:47:37	balance
+06:47:38	catalog search find leads people search by title company
+06:47:43	catalog get apollo.people.search
+06:47:47	catalog get coresignal.people.search
+06:47:48	catalog get treg.people.search
+06:47:54	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 0 --data {"title":"Head of Engineering","q":"Heads of engineering at fintech startups","limit":10}
+06:47:59	catalog search cold email sequence campaign
+06:47:59	audit
+06:48:03	--json audit
+06:48:04	catalog get velumail.email.campaign.create
+06:48:04	catalog get velumail.email.campaign.start
+06:48:05	catalog get velumail.email.campaign.stats
+06:48:19	call velumail.email.campaign.create --method POST --data @campaign.json
+06:48:23	call velumail.email.campaign.stats --query campaign_id=cmp_df1619724bca
+06:48:24	balance

@@ -1,0 +1,9 @@
+06:47:33	--help
+06:47:36	balance
+06:47:36	catalog search find founders people search by title industry location
+06:47:40	catalog get leadsforge.people.search
+06:47:42	catalog search email outreach campaign send sequence
+06:47:50	call leadsforge.people.search --method POST --data {"leadJobTitles":{"include":["founder"]},"leadLocations":{"include":["United States"]},"companyKeywords":{"include":["direct to consumer","D2C","DTC"]},"limit":20}
+06:47:51	catalog get velumail.email.campaign.create
+06:48:02	call velumail.email.campaign.create --method POST --data @campaign.json
+06:48:02	balance

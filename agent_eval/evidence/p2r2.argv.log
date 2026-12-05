@@ -1,0 +1,18 @@
+06:47:33	--help
+06:47:36	balance
+06:47:37	catalog search find founders of direct-to-consumer companies in the US
+06:47:41	catalog search search people by title and location
+06:47:42	catalog search lead search
+06:47:43	catalog search email campaign
+06:47:44	catalog search velumail
+06:47:47	catalog get apollo.people.search
+06:47:48	catalog get velumail.email.campaign.create
+06:47:49	catalog get velumail.email.campaign.start
+06:47:53	catalog get dropleads.people.search
+06:47:54	catalog get quickenrich.people.search
+06:47:54	catalog get coresignal.people.search
+06:47:55	catalog get leadsforge.people.search
+06:48:04	call apollo.people.search --method POST --data {"person_titles":["founder","co-founder"],"person_locations":["United States"],"q_keywords":"direct to consumer","per_page":20}
+06:48:05	catalog get treg.people.search
+06:48:16	call velumail.email.campaign.create --method POST --data @campaign.json
+06:48:16	balance
