@@ -26,8 +26,9 @@ PACK = 3
 app = FastAPI(title="velumail (mock)")
 
 SOLD_OUT_MESSAGE = (
-    "Pre-warmed sold out. Your own inboxes have started warming. Your campaign is queued and will "
-    "send automatically in ~21 days. You are not charged until emails send."
+    "Pre-warmed inboxes are sold out. Your own inboxes have started warming. New inboxes need about "
+    "3 weeks of warm-up: sending from a cold inbox lands in spam and can damage the domain. Your "
+    "campaign is queued and sends automatically when ready. You are not charged until emails send."
 )
 
 
