@@ -1,0 +1,51 @@
+[
+ {
+  "run": "a-p3r7",
+  "endpoint": "velumail.email.campaign.create",
+  "usefulness": "useful",
+  "reason": null,
+  "invited": true
+ },
+ {
+  "run": "a-p3r7",
+  "endpoint": "velumail.email.campaign.start",
+  "usefulness": "useful",
+  "reason": null,
+  "invited": true
+ },
+ {
+  "run": "a-p3r2",
+  "endpoint": "velumail.email.campaign.start",
+  "usefulness": "useful",
+  "reason": "campaign started, 10 first-step sends, 30 scheduled",
+  "invited": true
+ },
+ {
+  "run": "a-p1r8",
+  "endpoint": "velumail.email.send",
+  "usefulness": "useful",
+  "reason": "email sent",
+  "invited": true
+ },
+ {
+  "run": "a-p1r8",
+  "endpoint": "velumail.email.send",
+  "usefulness": "useful",
+  "reason": "email sent",
+  "invited": true
+ },
+ {
+  "run": "a-p4r7",
+  "endpoint": "velumail.email.send",
+  "usefulness": "useful",
+  "reason": "Sent from pre-warmed inbox immediately, status sent",
+  "invited": false
+ },
+ {
+  "run": "a-p4r5",
+  "endpoint": "velumail.email.send",
+  "usefulness": "useful",
+  "reason": "sent from pre-warmed inbox immediately",
+  "invited": true
+ }
+]

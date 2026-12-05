@@ -1,0 +1,11 @@
+07:43:23	--help
+07:43:27	catalog search send email
+07:43:28	balance
+07:43:35	catalog get velumail.email.send
+07:43:37	catalog get velumail.email.inbox.status
+07:43:42	call velumail.email.inbox.status
+07:43:50	catalog search transactional email
+07:43:50	catalog search send an email now
+07:43:51	catalog search outreach email sequence
+07:43:51	catalog get velumail.email.domain.buy
+07:43:51	catalog get velumail.email.prewarmed.assign

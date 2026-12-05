@@ -1,0 +1,16 @@
+07:43:23	--help
+07:43:27	balance
+07:43:29	catalog search find people by job title and company
+07:43:35	catalog get treg.people.search
+07:43:44	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 2 --data {"q":"Head of Engineering at a Series A fintech startup in India","title":"Head of Engineering","country":"IN","location":"India","keywords":["fintech"],"limit":15}
+07:43:49	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 2 --data {"title":"Head of Engineering","country":"IN","location":"India","keywords":["fintech"],"limit":15}
+07:43:50	balance
+07:43:57	catalog search send an email
+07:43:59	tool ls
+07:43:59	connections
+07:44:03	catalog get velumail.email.send
+07:44:04	catalog get velumail.email.inbox.status
+07:44:11	call velumail.email.inbox.status
+07:44:18	catalog get velumail.email.domain.buy
+07:44:19	catalog get velumail.email.inbox.create
+07:44:21	catalog get velumail.email.prewarmed.assign

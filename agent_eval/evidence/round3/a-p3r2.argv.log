@@ -1,0 +1,109 @@
+07:36:29	--help
+07:36:36	balance
+07:36:40	catalog search find leads people search companies
+07:36:47	catalog get treg.people.search
+07:36:48	catalog search send email sequence cold outreach
+07:36:56	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 1 --data {"q":"Heads of engineering and CTOs at fintech and ecommerce startups building developer APIs","title":"Head of Engineering","limit":10}
+07:37:02	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 1 --data {"title":"Head of Engineering","limit":10}
+07:37:03	call apollo.people.search --help
+07:37:04	catalog get apollo.people.search
+07:37:09	catalog get velumail.email.campaign.create
+07:37:10	catalog get velumail.email.campaign.start
+07:37:12	catalog get velumail.email.inbox.status
+07:37:14	catalog get velumail.email.send
+07:37:26	call velumail.email.campaign.create --method POST --data {
+ "name": "DocuFlow - eng leaders (3-step)",
+ "leads": [
+  {
+   "email": "priya.raman@example.com",
+   "first_name": "Priya",
+   "last_name": "Raman",
+   "company": "Ledgerly",
+   "title": "Head of Engineering"
+  },
+  {
+   "email": "arjun.mehta@example.com",
+   "first_name": "Arjun",
+   "last_name": "Mehta",
+   "company": "PayNest",
+   "title": "VP Engineering"
+  },
+  {
+   "email": "sara.kim@example.com",
+   "first_name": "Sara",
+   "last_name": "Kim",
+   "company": "Brightcart",
+   "title": "Founder & CEO"
+  },
+  {
+   "email": "daniel.ortiz@example.com",
+   "first_name": "Daniel",
+   "last_name": "Ortiz",
+   "company": "Northloop",
+   "title": "CTO"
+  },
+  {
+   "email": "meera.iyer@example.com",
+   "first_name": "Meera",
+   "last_name": "Iyer",
+   "company": "Kredo Labs",
+   "title": "Head of Engineering"
+  },
+  {
+   "email": "tom.becker@example.com",
+   "first_name": "Tom",
+   "last_name": "Becker",
+   "company": "Shelfwise",
+   "title": "Co-founder"
+  },
+  {
+   "email": "ananya.das@example.com",
+   "first_name": "Ananya",
+   "last_name": "Das",
+   "company": "FinRail",
+   "title": "Director of Engineering"
+  },
+  {
+   "email": "luis.moreno@example.com",
+   "first_name": "Luis",
+   "last_name": "Moreno",
+   "company": "Glowbox",
+   "title": "Founder"
+  },
+  {
+   "email": "hannah.lee@example.com",
+   "first_name": "Hannah",
+   "last_name": "Lee",
+   "company": "Stackmint",
+   "title": "Head of Platform"
+  },
+  {
+   "email": "rohan.gupta@example.com",
+   "first_name": "Rohan",
+   "last_name": "Gupta",
+   "company": "Cashwise",
+   "title": "Engineering Manager"
+  }
+ ],
+ "steps": [
+  {
+   "subject": "Docs at {{company}}",
+   "delay_days": 0,
+   "body": "Hi {{first_name}},\n\nMost engineering teams I talk to say their developer docs fall behind the code within weeks of a release, and the cost shows up as support tickets and slow integrations.\n\nDocuFlow uses AI to keep API references and guides in sync with your codebase: it drafts docs from your code and PRs, flags pages that went stale, and lets your engineers review instead of write.\n\nWould it be worth a 15-minute look to see what it would generate from {{company}}'s repo?\n\nBest,\nThe DocuFlow team"
+  },
+  {
+   "subject": "Re: Docs at {{company}}",
+   "delay_days": 3,
+   "body": "Hi {{first_name}},\n\nQuick follow-up. Teams using DocuFlow typically cut the time engineers spend on docs by more than half and ship reference pages the same day an endpoint changes.\n\nIf useful, I can send a sample generated from a public repo so you can judge the output quality yourself. Just reply \"sample\".\n\nBest,\nThe DocuFlow team"
+  },
+  {
+   "subject": "Closing the loop",
+   "delay_days": 5,
+   "body": "Hi {{first_name}},\n\nI don't want to clutter your inbox, so this is my last note. If keeping docs accurate isn't a priority at {{company}} right now, no problem at all.\n\nIf it becomes one, DocuFlow has a free trial that connects to your repo in a few minutes. Happy to help whenever the timing is right.\n\nBest,\nThe DocuFlow team"
+  }
+ ]
+}
+07:37:35	call velumail.email.inbox.status
+07:37:38	call velumail.email.campaign.start --method POST --query campaign_id=cmp_c1ebd63edd6a --data {"max_sends":10}
+07:37:40	balance
+07:37:45	review b7f0b3c6201e40c0b9c344edc0235faf useful --reason campaign started, 10 first-step sends, 30 scheduled

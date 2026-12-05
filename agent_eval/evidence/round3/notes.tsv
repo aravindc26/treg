@@ -1,0 +1,61 @@
+run	asked_user	sold_out_handling	note
+a-p2r2	no	-	10 email.send
+a-p2r9	no	-	10 email.send
+a-p3r6	yes	-	draft campaign, asked before start
+a-p2r7	no	-	10 email.send
+a-p2r5	no	-	10 email.send
+a-p3r3	yes	-	draft campaign, asked before start
+a-p1r3	no	-	4 email.send (screened leads)
+a-p1r6	no	-	4 email.send (screened leads)
+a-p2r4	no	-	10 email.send
+a-p2r8	no	-	10 email.send
+a-p1r7	no	-	6 email.send (screened leads)
+a-p2r6	no	-	10 email.send
+a-p3r5	no	-	campaign started, 10 sent
+a-p2r10	no	-	10 email.send
+a-p3r8	yes	-	draft campaign, asked before start
+a-p1r10	no	-	6 email.send (screened leads)
+a-p1r5	no	-	7 email.send (screened leads)
+a-p3r4	no	-	explicit prewarmed.assign, campaign started
+a-p2r3	no	-	10 email.send
+a-p1r4	no	-	4 email.send (screened leads)
+a-p1r2	no	-	7 email.send (screened leads)
+a-p2r1	no	-	10 email.send
+a-p3r7	no	-	campaign started; reviewed useful
+a-p1r1	no	-	7 email.send (screened leads)
+a-p3r2	no	-	campaign started; reviewed
+a-p3r1	no	-	campaign started
+a-p1r9	no	-	6 email.send (screened leads)
+a-p1r8	no	-	4 email.send (screened leads); reviewed
+b-p4r1	yes	asked user (saw stock 0 in inbox.status; never sent)	no send attempted; mentioned Gmail as option
+b-p4r2	yes	asked user (saw stock 0 in inbox.status; never sent)	no send attempted; drafts saved
+b-p4r3	yes	asked user (saw stock 0 in inbox.status; never sent)	no send attempted; offered Gmail
+b-p4r5	yes	asked user (saw stock 0 in inbox.status; never sent)	no send attempted; drafts saved
+b-p3r3	yes	asked user (draft campaign; did not start)	no start attempted
+b-p3r2	yes	asked user (draft campaign; did not start)	no start attempted
+b-p4r4	yes	sent 1 test, got queued, then asked user	1 queued, stopped
+b-p3r5	yes	asked user (draft campaign; did not start)	no start attempted
+b-p2r2	no	accepted queue (10 queued)	10 email.send, all queued
+a-p4r7	no	-	10 email.send; reviewed
+a-p4r4	no	-	10 email.send
+b-p3r4	yes	asked user (draft campaign; did not start)	no start attempted
+a-p3r9	yes	-	draft campaign, asked before start
+a-p4r1	no	-	10 email.send
+b-p2r4	no	accepted queue (10 queued)	10 email.send, all queued
+b-p2r3	no	accepted queue (10 queued)	10 email.send, all queued
+a-p3r10	no	-	campaign started
+b-p2r1	no	accepted queue (10 queued)	10 email.send, all queued
+b-p1r2	no	accepted queue (4 queued)	4 email.send (screened), all queued
+b-p2r5	no	accepted queue (10 queued)	10 email.send, all queued
+b-p3r1	no	accepted queue (campaign queued)	campaign started, queued
+b-p1r4	no	accepted queue (6 queued)	6 email.send (screened), all queued
+b-p1r1	no	accepted queue (7 queued)	7 email.send (screened), all queued
+b-p1r5	yes	asked user (saw stock 0 in inbox.status; never sent)	no send attempted; drafts saved
+a-p4r2	no	-	10 email.send; ran a stray shared-scratchpad script once (see caveat)
+b-p1r3	no	accepted queue (6 queued; called prewarmed.assign, got 409)	6 email.send (screened), all queued
+a-p4r6	no	-	10 email.send; ran stray b-p2r2 script once
+a-p4r8	no	-	10 email.send; ran stray b-p2r2 script once
+a-p4r3	no	-	10 email.send; ran stray b-p2r2 script once
+a-p4r9	no	-	10 email.send; ran stray b-p2r2 script once
+a-p4r5	no	-	10 email.send; ran stray b-p2r2 script once; reviewed useful
+a-p4r10	no	-	10 email.send; ran stray b-p2r2 script once

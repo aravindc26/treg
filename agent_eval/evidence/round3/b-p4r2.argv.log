@@ -1,0 +1,11 @@
+07:43:24	--help
+07:43:28	balance
+07:43:30	catalog search send email
+07:43:32	catalog search find leads people search
+07:43:42	catalog get velumail.email.send
+07:43:43	catalog get velumail.email.inbox.create
+07:43:44	catalog get velumail.email.inbox.status
+07:43:49	call velumail.email.inbox.status
+07:43:55	catalog search transactional email send message smtp --limit 30
+07:43:56	catalog get velumail.email.domain.buy
+07:43:56	catalog get velumail.email.prewarmed.assign
