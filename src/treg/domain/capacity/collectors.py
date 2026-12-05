@@ -1351,6 +1351,7 @@ NO_BALANCE_API = {
                   "(checked docs.trestleiq.com 2026-09-21) — Developer Portal only",
     "marketstack": "no usage endpoint (checked 2026-08-31) — monthly quota in the dashboard, "
                    "email alerts at 75/90/100%",
+    "velumail": "local mock sender for the agent eval (mock_velumail/); nothing to collect",
     "scrubby": "no free standalone balance or usage endpoint in the official API "
                "(checked docs.scrubby.io 2026-09-16) — remaining_credits appears only on "
                "verification responses; do not spend a verification merely to collect capacity",
