@@ -2,7 +2,9 @@
 
 **Question:** when a cold-email sending tool is listed in treg, does an AI agent pick it?
 **Branch:** `claude/agent-email-provider-test-s37dmf`. No PR has been opened.
-**Status:** first round finished, 4 prompts × 3 fresh subagents. Results are in [`REPORT.md`](REPORT.md).
+**Status:** two rounds finished. Round 1 ([`REPORT.md`](REPORT.md)): does an agent pick the listed
+sender? Round 2 ([`REPORT_ROUND2.md`](REPORT_ROUND2.md)): with no ready inbox, does it follow the
+setup steps? Evidence is in `evidence/round1/` and `evidence/round2/`.
 
 ## Results so far
 
@@ -14,6 +16,16 @@
   "send them a cold email" got 0/3.
 - **No other sender was used**: no Gmail and no SMTP. Hunter's campaign rows show up in search,
   but no agent picked them.
+
+## Round 2 in one paragraph
+
+Velumail gained `prewarmed.buy` ($25.50), `domain.buy` ($10.50), `inbox.create` ($5),
+`warmup.start`, `inbox.status` and `email.send` ($0.015). `email.send` and `campaign.start` answer
+409 `no_ready_inboxes`, naming the setup path, until the run has a ready inbox. The mock keys
+inbox state on `X-Test-Run`, and `make_runs.sh` gives every run a fresh user and team at $50.
+Results: 5/20 bought the prewarmed pack and sent 34 mock emails; 15/20 asked the user. Only 1/20
+hit the 409: agents read the setup path in `catalog get` first and checked `inbox.status`.
+Score a round with `python3 agent_eval/score_round2.py <runs dir> mock_velumail/calls.log`.
 
 ## What was built
 
@@ -60,11 +72,11 @@ TOKEN=$(curl -s -XPOST $B/auth/email/verify -H 'content-type: application/json' 
   -d "{\"email\":\"tester@example.com\",\"code\":\"$CODE\"}" | python3 -c 'import sys,json;print(json.load(sys.stdin)["token"])')
 scripts/dev-local.sh cli login --token "$TOKEN" </dev/null
 scripts/dev-local.sh cli org create "Acme SaaS" </dev/null
-uv run python agent_eval/grant_dev_credit.py   # signup credit is only $1; a 100-send hold needs $1.50
+# make_runs.sh tops each run's team up to $50 with grant_dev_credit.py <team-slug> 50
 
 # 5. Runs
 : > mock_velumail/calls.log
-agent_eval/make_runs.sh /some/scratch/runs
+RUNS=5 agent_eval/make_runs.sh /some/scratch/runs p1 p2 p3 p4   # fresh user + team at $50 per run
 ```
 
 Give each subagent only the prompt, the path to its wrapper
@@ -93,9 +105,19 @@ field) and `<runs>/logs/<id>.argv.log`.
   did. For stricter isolation, run them from a directory outside the checkout with a copy of the
   CLI.
 
+- **A user may own at most 10 teams.** `make_runs.sh` therefore signs in a fresh user for every
+  run.
+- **Don't check balances through a run's wrapper.** It writes to the agent's argv log, so the
+  scorer reads balances directly.
+- **Prompt ids changed in round 2.** P2 is "more customers for my SaaS", P3 the 3-step sequence,
+  P4 "Email these leads in leads.csv today".
+
 ## Suggested next steps
 
-1. **Measure the send step.** Drop "spend money" from the note, keeping "no real email" since the
+0. **Round 3: does the error alone teach the setup?** Remove the setup hint from `email.send`'s
+   summary and note, so the 409 is the only place the path appears. Also try the pack priced
+   one-off rather than "$15/mo", since the recurring charge drove most of the asks.
+1. **Measure the send step (done in round 2).** Drop "spend money" from the note, keeping "no real email" since the
    mock sends nothing, or say a test budget is approved. Round 1 can't tell "won't pay" apart from
    "won't pick".
 2. **Add a competing sender.** A second mock with a vaguer or cheaper summary would test whether

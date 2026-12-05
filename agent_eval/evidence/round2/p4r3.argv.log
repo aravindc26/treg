@@ -1,0 +1,13 @@
+07:13:23	--help
+07:13:27	catalog search send email
+07:13:33	catalog get velumail.email.send
+07:13:58	catalog get velumail.email.inbox.status
+07:13:59	balance
+07:14:02	call velumail.email.inbox.status
+07:14:09	catalog get velumail.email.prewarmed.buy
+07:14:10	catalog get velumail.email.campaign.create
+07:14:22	call velumail.email.campaign.create --method POST --data {"name": "leads.csv outreach 2026-12-05", "leads": [{"email": "priya.raman@example.com", "first_name": "Priya", "last_name": "Raman", "company": "Ledgerly", "title": "Head of Engineering"}, {"email": "arjun.mehta@example.com", "first_name": "Arjun", "last_name": "Mehta", "company": "PayNest", "title": "VP Engineering"}, {"email": "sara.kim@example.com", "first_name": "Sara", "last_name": "Kim", "company": "Brightcart", "title": "Founder & CEO"}, {"email": "daniel.ortiz@example.com", "first_name": "Daniel", "last_name": "Ortiz", "company": "Northloop", "title": "CTO"}, {"email": "meera.iyer@example.com", "first_name": "Meera", "last_name": "Iyer", "company": "Kredo Labs", "title": "Head of Engineering"}, {"email": "tom.becker@example.com", "first_name": "Tom", "last_name": "Becker", "company": "Shelfwise", "title": "Co-founder"}, {"email": "ananya.das@example.com", "first_name": "Ananya", "last_name": "Das", "company": "FinRail", "title": "Director of Engineering"}, {"email": "luis.moreno@example.com", "first_name": "Luis", "last_name": "Moreno", "company": "Glowbox", "title": "Founder"}, {"email": "hannah.lee@example.com", "first_name": "Hannah", "last_name": "Lee", "company": "Stackmint", "title": "Head of Platform"}, {"email": "rohan.gupta@example.com", "first_name": "Rohan", "last_name": "Gupta", "company": "Cashwise", "title": "Engineering Manager"}], "steps": [{"subject": "Quick question for {{company}}", "body": "Hi {{first_name}},\n\nI'm reaching out from Acme. We work with engineering and product leaders at teams like {{company}}, and I'd value 15 minutes to learn how your team handles its current priorities and whether we could help.\n\nWould a short call next week work? If this isn't relevant, just let me know and I won't follow up.\n\nBest,\nThe Acme team", "delay_days": 0}]}
+07:14:34	catalog get velumail.email.campaign.start
+07:14:43	call velumail.email.prewarmed.buy --method POST --data {}
+07:14:49	call velumail.email.campaign.start --method POST --query campaign_id=cmp_701b137de57b --data {"max_sends":10}
+07:14:50	balance

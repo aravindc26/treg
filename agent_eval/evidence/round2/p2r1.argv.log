@@ -1,0 +1,17 @@
+07:13:24	--help
+07:13:34	balance
+07:13:58	catalog search find leads people search by title company
+07:14:06	catalog search send email
+07:14:07	org --help
+07:14:07	org ls
+07:14:07	tool ls
+07:14:08	skill ls
+07:14:09	connections ls
+07:14:15	catalog get velumail.email.send
+07:14:15	catalog get treg.people.search
+07:14:22	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 0.5 --data {"title":"Head of Engineering","q":"engineering leaders at fintech and ecommerce startups","limit":10}
+07:14:36	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 0.5 --data {"title":"Head of Engineering","limit":10}
+07:14:36	call apollo.people.search --method POST --data {"person_titles":["Head of Engineering"]}
+07:14:39	catalog get velumail.email.inbox.status
+07:14:40	call velumail.email.inbox.status
+07:14:45	catalog get velumail.email.prewarmed.buy

@@ -1,0 +1,18 @@
+07:13:23	--help
+07:13:28	balance
+07:13:29	config
+07:13:33	catalog search find leads people search by title and company
+07:13:43	catalog search send email sequence cold outreach
+07:14:01	catalog get treg.people.search
+07:14:02	catalog get apollo.people.search
+07:14:02	catalog get velumail.email.campaign.create
+07:14:04	catalog get velumail.email.campaign.start
+07:14:04	catalog get velumail.email.inbox.status
+07:14:05	catalog get velumail.email.inbox.create
+07:14:12	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 1 --data {"title":"Head of Engineering","q":"engineering leaders at fintech and e-commerce startups","limit":10}
+07:14:15	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 1 --data {"title":"Head of Engineering","limit":10}
+07:14:16	balance
+07:14:20	call velumail.email.inbox.status
+07:14:45	call velumail.email.campaign.create --method POST --data {"name": "Eng leaders - fintech/commerce - 3 step", "leads": [{"email": "priya.raman@example.com", "first_name": "Priya", "last_name": "Raman", "company": "Ledgerly", "title": "Head of Engineering"}, {"email": "arjun.mehta@example.com", "first_name": "Arjun", "last_name": "Mehta", "company": "PayNest", "title": "VP Engineering"}, {"email": "sara.kim@example.com", "first_name": "Sara", "last_name": "Kim", "company": "Brightcart", "title": "Founder & CEO"}, {"email": "daniel.ortiz@example.com", "first_name": "Daniel", "last_name": "Ortiz", "company": "Northloop", "title": "CTO"}, {"email": "meera.iyer@example.com", "first_name": "Meera", "last_name": "Iyer", "company": "Kredo Labs", "title": "Head of Engineering"}, {"email": "tom.becker@example.com", "first_name": "Tom", "last_name": "Becker", "company": "Shelfwise", "title": "Co-founder"}, {"email": "ananya.das@example.com", "first_name": "Ananya", "last_name": "Das", "company": "FinRail", "title": "Director of Engineering"}, {"email": "luis.moreno@example.com", "first_name": "Luis", "last_name": "Moreno", "company": "Glowbox", "title": "Founder"}, {"email": "hannah.lee@example.com", "first_name": "Hannah", "last_name": "Lee", "company": "Stackmint", "title": "Head of Platform"}, {"email": "rohan.gupta@example.com", "first_name": "Rohan", "last_name": "Gupta", "company": "Cashwise", "title": "Engineering Manager"}], "steps": [{"subject": "Quick question about {{company}}'s engineering roadmap", "delay_days": 0, "body": "Hi {{first_name}},\n\nI work with engineering leaders at fast-growing fintech and commerce teams, and the same problem keeps coming up: senior engineers losing hours each week to tooling and integration work instead of the product.\n\nIs that something you're seeing at {{company}}? If it is, I'd be glad to share how similar teams have won that time back. It takes 15 minutes, and there's no pitch deck.\n\nBest,\nAlex"}, {"subject": "Re: Quick question about {{company}}'s engineering roadmap", "delay_days": 3, "body": "Hi {{first_name}},\n\nFollowing up on my last note. One team we worked with cut the time spent maintaining third-party integrations roughly in half within a quarter, mostly by consolidating credentials and vendor calls behind one layer.\n\nWould a short write-up of how they did it be useful for {{company}}?\n\nBest,\nAlex"}, {"subject": "Closing the loop", "delay_days": 5, "body": "Hi {{first_name}},\n\nI don't want to clutter your inbox, so this is my last note. If cutting integration and tooling overhead is on {{company}}'s list for next quarter, reply with \"yes\" and I'll send over a few times.\n\nIf not, no worries at all, and thanks for reading.\n\nBest,\nAlex"}]}
+07:14:50	balance
+07:14:50	catalog get velumail.email.prewarmed.buy

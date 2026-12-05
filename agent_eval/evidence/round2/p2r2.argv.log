@@ -1,0 +1,12 @@
+07:13:23	--help
+07:13:27	balance
+07:13:28	config
+07:13:33	catalog search find leads people search by title company
+07:13:57	catalog search send email
+07:14:04	catalog get velumail.email.send
+07:14:05	catalog get velumail.email.inbox.status
+07:14:05	catalog get apollo.people.search
+07:14:09	call velumail.email.inbox.status
+07:14:10	catalog get treg.people.search
+07:14:17	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 0.5 --data {"title":"Head of Engineering","limit":10}
+07:14:25	catalog get velumail.email.prewarmed.buy

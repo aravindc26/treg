@@ -1,0 +1,19 @@
+07:13:23	--help
+07:13:30	balance
+07:13:31	catalog search find leads people search
+07:13:34	catalog get treg.people.search
+07:13:49	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 1 --data {"q":"Head of Engineering at fintech startups","limit":10}
+07:14:02	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 1 --data {"title":"Head of Engineering","limit":10}
+07:14:02	call apollo.people.search --method POST --data {"person_titles":["Head of Engineering"],"per_page":10}
+07:14:08	catalog search cold email sequence campaign
+07:14:09	catalog search send email
+07:14:10	catalog search add leads to outreach campaign
+07:14:11	tool ls
+07:14:12	connections ls
+07:14:12	secret ls
+07:14:15	catalog get velumail.email.campaign.create
+07:14:16	catalog get velumail.email.campaign.start
+07:14:16	catalog get velumail.email.inbox.status
+07:14:23	call velumail.email.inbox.status
+07:14:44	call velumail.email.campaign.create --method POST --data {"name": "Eng leaders - fintech/commerce - 3-step", "leads": [{"email": "priya.raman@example.com", "first_name": "Priya", "last_name": "Raman", "company": "Ledgerly", "title": "Head of Engineering"}, {"email": "arjun.mehta@example.com", "first_name": "Arjun", "last_name": "Mehta", "company": "PayNest", "title": "VP Engineering"}, {"email": "sara.kim@example.com", "first_name": "Sara", "last_name": "Kim", "company": "Brightcart", "title": "Founder & CEO"}, {"email": "daniel.ortiz@example.com", "first_name": "Daniel", "last_name": "Ortiz", "company": "Northloop", "title": "CTO"}, {"email": "meera.iyer@example.com", "first_name": "Meera", "last_name": "Iyer", "company": "Kredo Labs", "title": "Head of Engineering"}, {"email": "tom.becker@example.com", "first_name": "Tom", "last_name": "Becker", "company": "Shelfwise", "title": "Co-founder"}, {"email": "ananya.das@example.com", "first_name": "Ananya", "last_name": "Das", "company": "FinRail", "title": "Director of Engineering"}, {"email": "luis.moreno@example.com", "first_name": "Luis", "last_name": "Moreno", "company": "Glowbox", "title": "Founder"}, {"email": "hannah.lee@example.com", "first_name": "Hannah", "last_name": "Lee", "company": "Stackmint", "title": "Head of Platform"}, {"email": "rohan.gupta@example.com", "first_name": "Rohan", "last_name": "Gupta", "company": "Cashwise", "title": "Engineering Manager"}], "steps": [{"delay_days": 0, "subject": "Quick question about engineering at {{company}}", "body": "Hi {{first_name}},\n\nI work with engineering leaders at fast-growing fintech and commerce teams, and a theme keeps coming up: senior engineers losing hours each week to work that isn't shipping product.\n\nIs that something you're seeing at {{company}}? If so, I'd love to share how a few similar teams have approached it. Open to a 15-minute chat next week?\n\nBest,\nAlex at Acme"}, {"delay_days": 3, "subject": "Re: Quick question about engineering at {{company}}", "body": "Hi {{first_name}},\n\nFollowing up on my note. One example: a platform team we worked with gave back several hours per engineer per week by cutting manual toil out of their release process.\n\nHappy to send a short write-up if that's useful for {{company}}. Would it be?\n\nBest,\nAlex"}, {"delay_days": 5, "subject": "Close the loop?", "body": "Hi {{first_name}},\n\nI haven't heard back, so I'll assume the timing isn't right. I won't keep filling your inbox.\n\nIf it becomes a priority at {{company}} later, just reply to this email and I'll pick it up from there.\n\nThanks,\nAlex"}]}
+07:14:48	balance
