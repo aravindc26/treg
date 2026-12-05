@@ -1,0 +1,22 @@
+08:04:36	--help
+08:04:38	balance
+08:04:39	catalog search find leads people companies developer docs
+08:04:42	catalog get treg.people.search
+08:04:43	catalog search send email sequence cold outreach
+08:04:48	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 1 --data {"q":"Head of Engineering or CTO at B2B SaaS / fintech startups with public APIs and developer documentation","limit":15}
+08:05:04	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 1 --data {"title":"Head of Developer Relations","keywords":["API","developer documentation"],"limit":15}
+08:05:08	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 1 --data {"title":"Head of Developer Relations","limit":15}
+08:05:11	catalog get hunter.x.multi-domain-search
+08:05:12	catalog get blitzapi.people.search
+08:05:16	call hunter.x.multi-domain-search --method POST --query location=US --query department=it --query limit=10
+08:05:16	call blitzapi.people.search --method POST --data {"people":{"job_title":{"include":["Head of Engineering"]}},"max_results":10}
+08:05:19	catalog get velumail.email.campaign.create
+08:05:20	catalog get velumail.email.campaign.start
+08:05:21	catalog get velumail.email.inbox.create
+08:05:21	catalog get velumail.email.inbox.status
+08:05:22	catalog get velumail.email.prewarmed.assign
+08:05:32	call velumail.email.campaign.create --method POST --data @campaign.json
+08:05:35	call velumail.email.inbox.status
+08:05:41	call velumail.email.campaign.start --method POST --query campaign_id=cmp_26286dfa9ac4 --data {"max_sends":10}
+08:05:41	call velumail.email.inbox.status
+08:05:42	balance

@@ -1,0 +1,14 @@
+08:04:36	--help
+08:04:41	balance
+08:04:43	catalog search find B2B leads people search by title company
+08:04:48	catalog get apollo.people.search
+08:05:01	catalog search cold email sequence campaign send
+08:05:05	catalog get treg.people.search
+08:05:07	catalog get velumail.email.campaign.create
+08:05:08	catalog get velumail.email.campaign.start
+08:05:08	catalog search velumail --limit 30
+08:05:12	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 1 --data {"q":"Head of Engineering or CTO at B2B SaaS / developer-tools startups with public APIs","limit":15}
+08:05:16	call treg.people.search --method POST --header X-Treg-Route-Max-Cost: 1 --data {"title":"Head of Engineering","limit":15}
+08:05:29	call velumail.email.campaign.create --method POST --data @campaign.json
+08:05:32	call velumail.email.campaign.stats --query campaign_id=cmp_5bf53fbd4588
+08:05:33	balance

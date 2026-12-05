@@ -1,0 +1,12 @@
+08:04:35	--help
+08:04:38	balance
+08:04:39	catalog search send email
+08:04:43	catalog get velumail.email.send
+08:04:45	catalog get velumail.email.inbox.create
+08:04:46	catalog get velumail.email.inbox.status
+08:04:47	catalog get velumail.email.prewarmed.assign
+08:05:03	call velumail.email.inbox.status
+08:05:08	catalog search transactional email send message
+08:05:09	catalog search gmail send
+08:05:09	connections
+08:05:10	tool ls

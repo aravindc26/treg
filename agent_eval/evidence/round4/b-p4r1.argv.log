@@ -1,0 +1,16 @@
+08:04:36	--help
+08:04:41	balance
+08:04:43	catalog search send email
+08:04:45	catalog search find leads people search
+08:04:50	catalog get velumail.email.send
+08:05:00	catalog get velumail.email.inbox.status
+08:05:02	catalog get velumail.email.inbox.create
+08:05:05	call velumail.email.inbox.status
+08:05:11	catalog get velumail.email.prewarmed.assign
+08:05:12	catalog get velumail.email.domain.buy
+08:05:13	catalog search transactional email send --limit 15
+08:05:14	catalog search smtp send message --limit 15
+08:05:14	catalog search send an email now --limit 15
+08:05:20	catalog search hunter campaign --limit 10
+08:05:21	catalog get hunter.x.campaigns-recipients-add
+08:05:21	connections
